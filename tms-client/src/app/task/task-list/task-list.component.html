@@ -1,0 +1,23 @@
+<h2>All Tasks</h2>
+@if (failed) {
+  <p role="alert">Unable to load tasks. Please try again.</p>
+} @else if (!tasks) {
+  <p role="status">Loading tasks…</p>
+} @else if (!tasks.length) {
+  <p>No tasks yet.</p>
+} @else {
+  <table aria-label="All tasks">
+    <thead>
+      <tr><th>Title</th><th>Status</th><th>Priority</th><th>Due date</th><th>Project ID</th></tr>
+    </thead>
+    <tbody>
+      @for (task of tasks; track task.taskId) {
+        <tr>
+          <td>{{ task.title }}</td><td>{{ task.status }}</td><td>{{ task.priority }}</td>
+          <td>{{ task.dueDate ? (task.dueDate | date:'mediumDate':'UTC') : 'No due date' }}</td>
+          <td>{{ task.projectId }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
