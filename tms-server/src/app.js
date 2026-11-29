@@ -19,6 +19,7 @@ const { notFoundHandler, errorHandler } = require('./error-handler');
 // Importing the index router
 const indexRouter = require('./routes/index');
 const projectsRouter = require('./routes/projects');
+const tasksRouter = require('./routes/tasks');
 
 // Variable declaration for the express app
 let app = express();
@@ -41,6 +42,7 @@ app.use(cookieParser());
 // Routing configuration
 app.use('/api', indexRouter);
 app.use('/api/projects', projectsRouter);
+app.use('/api/tasks', tasksRouter);
 
 // Serve the same API contract used to generate the TDD flowchart.
 const openapi = yaml.load(fs.readFileSync(path.join(__dirname, '../openapi.yaml'), 'utf8'));
