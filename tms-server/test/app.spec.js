@@ -29,6 +29,12 @@ describe('app.js', () => {
     expect(spec.body.info.description).toContain('![TMS REST API flowchart](/api-docs/flowchart.svg)');
     expect(spec.body.paths['/api/projects'].post.operationId).toBe('addProject');
     expect(spec.body.paths['/api/tasks'].post['x-implementation-status']).toBe('planned');
+    const listTasks = spec.body.paths['/api/tasks'].get;
+    expect(listTasks['x-implementation-status']).toBe('implemented');
+    expect(listTasks['x-use-cases']).toEqual([
+      expect.objectContaining({ summary: 'List all tasks', 'x-implementation-status': 'implemented' }),
+      expect.objectContaining({ summary: 'Search tasks', 'x-implementation-status': 'planned' })
+    ]);
   });
 
   it('serves the generated REST API flowchart as an SVG', async () => {

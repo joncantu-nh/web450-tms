@@ -40,7 +40,7 @@ Swagger UI sends real API requests. Creating, updating, or deleting records affe
 
 ### Implementation status
 
-The OpenAPI specification describes the complete planned TMS API, including endpoints that are still under development. The `x-implementation-status` field identifies whether an operation is `implemented` or `planned`. Planned operations may return `404 Not Found` until implemented.
+The OpenAPI specification describes the complete planned TMS API, including endpoints that are still under development. The `x-implementation-status` field identifies whether an operation or use case is `implemented` or `planned`. For example, GET `/api/tasks` lists tasks in ascending task ID order, but its search filters are planned and currently ignored. Planned endpoints may return `404 Not Found` until implemented.
 
 ### Updating the API documentation and flowchart
 

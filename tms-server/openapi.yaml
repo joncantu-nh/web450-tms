@@ -81,22 +81,27 @@ paths:
     get:
       tags: [Tasks]
       operationId: listTasks
-      summary: List or search tasks
+      summary: List tasks (search planned)
       description: |
-        Return all tasks if filters are omitted. Search by task title, due date,
-        or both when query parameters are supplied. A title filter performs
-        a case-insensitive substring match. A due-date filter matches the UTC
-        calendar date. When both filters are supplied, both must match.
-        An empty result is an empty array.
-      x-implementation-status: planned
+        Return all tasks in ascending taskId order. An empty result is an empty array.
+
+        Planned search functionality (not yet implemented): search by task title,
+        due date, or both. A title filter will perform a case-insensitive substring
+        match; a due-date filter will match the UTC calendar date. Both filters
+        must match when supplied together. The current endpoint ignores these filters
+        and does not yet validate them.
+      x-implementation-status: implemented
       x-use-cases:
         - summary: List all tasks
+          x-implementation-status: implemented
+          responses: ['200', '500']
         - summary: Search tasks
           query: taskTitle, taskDueDate
+          x-implementation-status: planned
       parameters:
         - name: taskTitle
           in: query
-          description: Task title to search for
+          description: Planned search filter; currently ignored.
           schema:
             type: string
             minLength: 1
@@ -104,13 +109,13 @@ paths:
           example: documentation
         - name: taskDueDate
           in: query
-          description: Task due date to search for
+          description: Planned search filter; currently ignored.
           schema:
             $ref: '#/components/schemas/CalendarDate'
           example: '2026-12-01'
       responses:
         '200':
-          description: Matching tasks
+          description: Tasks in ascending task ID order (filtered results planned)
           content:
             application/json:
               schema:
@@ -124,6 +129,7 @@ paths:
                   value: []
         '400':
           $ref: '#/components/responses/BadRequest'
+          description: Planned response for invalid search filters; not currently returned by this operation.
         '500':
           $ref: '#/components/responses/ServerError'
   /api/tasks/{id}:

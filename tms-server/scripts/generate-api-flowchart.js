@@ -15,10 +15,11 @@ const groups = Object.entries(spec.paths).map(([route, definition]) => {
     return (operation['x-use-cases'] || [{ summary: operation.summary }]).map(useCase => ({
       method: method.toUpperCase(),
       summary: useCase.summary,
+      status: useCase['x-implementation-status'] || operation['x-implementation-status'],
       input: useCase.query
         || (operation.requestBody ? (route.includes('{id}') ? 'Path ID + JSON body' : 'JSON request body')
           : route.includes('{id}') ? 'Path ID (MongoDB _id)' : 'No request body'),
-      responses: Object.keys(operation.responses).join(', ')
+      responses: (useCase.responses || Object.keys(operation.responses)).join(', ')
     }));
   });
   return { route, operations };
@@ -89,7 +90,7 @@ groups.forEach((group, i) => {
   group.operations.forEach((operation, j) => {
     const y = panelY + 52 + j * cardHeight;
     rect(x + 10, y, 322, cardHeight - 10, '#ffffff', '#ccd6e2');
-    text(x + 21, y + 21, operation.method, 'method');
+    text(x + 21, y + 21, `${operation.method}${operation.status ? ` · ${operation.status}` : ''}`, 'method');
     text(x + 21, y + 43, operation.summary, 'label');
     text(x + 21, y + 60, operation.input, 'status');
     text(x + 21, y + 76, `HTTP responses: ${operation.responses}`, 'status');
