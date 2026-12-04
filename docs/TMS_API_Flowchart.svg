@@ -38,7 +38,7 @@
 <text x="45" y="431" class="status" text-anchor="start">taskTitle, taskDueDate</text>
 <text x="45" y="447" class="status" text-anchor="start">HTTP responses: 200, 400, 500</text>
 <rect x="34" y="465" width="322" height="84" rx="8" fill="#ffffff" stroke="#ccd6e2"/>
-<text x="45" y="486" class="method" text-anchor="start">POST · planned</text>
+<text x="45" y="486" class="method" text-anchor="start">POST · implemented</text>
 <text x="45" y="508" class="label" text-anchor="start">Create a task</text>
 <text x="45" y="525" class="status" text-anchor="start">JSON request body</text>
 <text x="45" y="541" class="status" text-anchor="start">HTTP responses: 201, 400, 404, 409, 500</text>
@@ -64,7 +64,7 @@
 <rect x="756" y="225" width="342" height="42" rx="8" fill="#254b6e" stroke="none"/>
 <text x="927" y="252" class="route" text-anchor="middle">/api/projects</text>
 <rect x="766" y="277" width="322" height="84" rx="8" fill="#ffffff" stroke="#ccd6e2"/>
-<text x="777" y="298" class="method" text-anchor="start">GET · planned</text>
+<text x="777" y="298" class="method" text-anchor="start">GET · implemented</text>
 <text x="777" y="320" class="label" text-anchor="start">List all projects</text>
 <text x="777" y="337" class="status" text-anchor="start">No request body</text>
 <text x="777" y="353" class="status" text-anchor="start">HTTP responses: 200, 500</text>

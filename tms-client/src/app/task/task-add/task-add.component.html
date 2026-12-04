@@ -1,0 +1,53 @@
+<div class="task-add">
+  <h2>Create Task</h2>
+  @if (loading) {
+    <p role="status">Loading projects…</p>
+  } @else if (projectError) {
+    <p class="error" role="alert">{{ projectError }}</p>
+    <button type="button" (click)="loadProjects()">Retry</button>
+  } @else if (!projects.length) {
+    <p>Create a <a routerLink="/projects/add">project</a> before adding a task.</p>
+  }
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" novalidate>
+    <label for="projectId">Project (required)</label>
+    <select id="projectId" formControlName="projectId" required>
+      <option [ngValue]="0">Select a project</option>
+      @for (project of projects; track project.projectId) {
+        <option [ngValue]="project.projectId">{{ project.name }} ({{ project.projectId }})</option>
+      }
+    </select>
+    @if (taskForm.controls.projectId.touched && taskForm.controls.projectId.invalid) {
+      <p class="error">Select a project.</p>
+    }
+    <label for="title">Task title (required)</label>
+    <input id="title" type="text" formControlName="title" required>
+    @if (taskForm.controls.title.touched && taskForm.controls.title.invalid) {
+      <p class="error">Enter a task title.</p>
+    }
+    <label for="description">Description</label>
+    <textarea id="description" formControlName="description" rows="4"></textarea>
+    <label for="status">Status (required)</label>
+    <select id="status" formControlName="status" required>
+      @for (status of statuses; track status) { <option [ngValue]="status">{{ status }}</option> }
+    </select>
+    @if (taskForm.controls.status.touched && taskForm.controls.status.invalid) {
+      <p class="error">Select a valid status.</p>
+    }
+    <label for="priority">Priority (required)</label>
+    <select id="priority" formControlName="priority" required>
+      @for (priority of priorities; track priority) { <option [ngValue]="priority">{{ priority }}</option> }
+    </select>
+    @if (taskForm.controls.priority.touched && taskForm.controls.priority.invalid) {
+      <p class="error">Select a valid priority.</p>
+    }
+    <label for="dueDate">Due date</label>
+    <input id="dueDate" type="date" formControlName="dueDate">
+    @if (taskForm.controls.dueDate.touched && taskForm.controls.dueDate.invalid) {
+      <p class="error">Enter a valid due date.</p>
+    }
+    <button type="submit" [disabled]="saving || loading || !!projectError || !projects.length">{{ saving ? 'Saving…' : 'Create Task' }}</button>
+  </form>
+  @if (successMessage) { <p class="success" role="status">{{ successMessage }}</p> }
+  @if (errorMessage) { <p class="error" role="alert">{{ errorMessage }}</p> }
+  <a routerLink="/tasks">View tasks</a>
+</div>

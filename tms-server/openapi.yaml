@@ -38,7 +38,7 @@ paths:
       operationId: addTask
       summary: Create a task
       description: The server generates taskId and timestamps. Task titles must be unique and projectId must reference an existing project.
-      x-implementation-status: planned
+      x-implementation-status: implemented
       requestBody:
         required: true
         content:
@@ -253,7 +253,7 @@ paths:
       tags: [Projects]
       operationId: listProjects
       summary: List all projects
-      x-implementation-status: planned
+      x-implementation-status: implemented
       responses:
         '200':
           description: Project list (empty array if no projects exist)

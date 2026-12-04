@@ -13,6 +13,18 @@ jest.mock('../../src/utils/mongo', () => ({
   })
 }));
 
+describe('GET /api/projects', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('returns projects in project ID order', async () => {
+    const projects = [{ projectId: 1000, name: 'Project Alpha' }];
+    const sort = jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue(projects) });
+    jest.spyOn(Project, 'find').mockReturnValue({ sort });
+    await request(app).get('/api/projects').expect(200, projects);
+    expect(sort).toHaveBeenCalledWith({ projectId: 1 });
+  });
+});
+
 describe('POST /api/projects', () => {
   const body = { name: 'Project Alpha', startDate: '2026-01-01', endDate: '2026-02-01' };
 

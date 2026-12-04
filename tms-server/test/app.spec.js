@@ -28,7 +28,8 @@ describe('app.js', () => {
     expect(spec.body.openapi).toBe('3.1.0');
     expect(spec.body.info.description).toContain('![TMS REST API flowchart](/api-docs/flowchart.svg)');
     expect(spec.body.paths['/api/projects'].post.operationId).toBe('addProject');
-    expect(spec.body.paths['/api/tasks'].post['x-implementation-status']).toBe('planned');
+    expect(spec.body.paths['/api/tasks'].post['x-implementation-status']).toBe('implemented');
+    expect(spec.body.paths['/api/projects'].get['x-implementation-status']).toBe('implemented');
     const listTasks = spec.body.paths['/api/tasks'].get;
     expect(listTasks['x-implementation-status']).toBe('implemented');
     expect(listTasks['x-use-cases']).toEqual([

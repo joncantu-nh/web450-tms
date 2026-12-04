@@ -28,4 +28,18 @@ const addProjectSchema = {
 
 const validateAddProject = ajv.compile(addProjectSchema);
 
-module.exports = { ajv, validateAddProject };
+const validateAddTask = ajv.compile({
+  type: 'object',
+  properties: {
+    title: { type: 'string', pattern: '\\S' },
+    description: { type: 'string' },
+    status: { enum: ['Pending', 'In Progress', 'Completed'] },
+    priority: { enum: ['Low', 'Medium', 'High'] },
+    dueDate: { type: 'string', format: 'project-date' },
+    projectId: { type: 'integer', minimum: 1000 }
+  },
+  required: ['title', 'status', 'priority', 'projectId'],
+  additionalProperties: false
+});
+
+module.exports = { ajv, validateAddProject, validateAddTask };

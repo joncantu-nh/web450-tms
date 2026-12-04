@@ -13,9 +13,27 @@ export interface TaskListItem {
   projectId: number;
 }
 
+export interface AddTaskDTO {
+  title: string;
+  description?: string;
+  status: TaskStatus;
+  priority: TaskPriority;
+  dueDate?: string;
+  projectId: number;
+}
+
+export interface AddTaskResponse {
+  message: string;
+  taskId: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class TaskService {
   constructor(private http: HttpClient) {}
+
+  addTask(task: AddTaskDTO) {
+    return this.http.post<AddTaskResponse>(`${environment.apiBaseUrl}/api/tasks`, task);
+  }
 
   listTasks() {
     return this.http.get<TaskListItem[]>(environment.apiBaseUrl + '/api/tasks');
