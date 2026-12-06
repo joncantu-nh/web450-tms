@@ -10,10 +10,14 @@ const router = express.Router();
 // Return 204 to acknowledge it before the browser submits the project data.
 router.options('/', (req, res) => res.sendStatus(204));
 
-router.get('/', (req, res, next) => mongo(async () => {
-  const projects = await Project.find({}).sort({ projectId: 1 }).lean();
-  res.json(projects);
-}, next));
+function listProjects(req, res, next) {
+  return mongo(async () => {
+    const projects = await Project.find({}, null, { sort: { projectId: 1 } }).lean();
+    res.status(200).json(projects);
+  }, next);
+}
+
+router.get('/', listProjects);
 
 router.post('/', async (req, res, next) => {
   if (!validateAddProject(req.body)) {
