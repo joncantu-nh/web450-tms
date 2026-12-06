@@ -15,6 +15,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
           <li><a routerLink="/">Home</a></li>
           <li><a routerLink="/tasks">Tasks</a></li>
           <li><a routerLink="/tasks/add">Add Task</a></li>
+          <li><a routerLink="/projects">Projects</a></li>
           <li><a routerLink="/projects/add">Add Project</a></li>
           <li><a routerLink="/about">About</a></li>
           <li><a routerLink="/contact">Contact</a></li>

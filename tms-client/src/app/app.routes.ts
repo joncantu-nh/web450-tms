@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { TaskListComponent } from './task/task-list/task-list.component';
 import { TaskAddComponent } from './task/task-add/task-add.component';
 import { HomeComponent } from './home/home.component';
+import { ProjectListComponent } from './project/project-list/project-list.component';
 import { ProjectAddComponent } from './project/project-add/project-add.component';
 import { AboutComponent } from './about/about.component';
 import { ContactComponent } from './contact/contact.component';
@@ -13,6 +14,7 @@ export const routes: Routes = [
   },
   { path: 'tasks', component: TaskListComponent },
   { path: 'tasks/add', component: TaskAddComponent },
+  { path: 'projects', component: ProjectListComponent },
   { path: 'projects/add', component: ProjectAddComponent },
   { path: 'about', component: AboutComponent },
   { path: 'contact', component: ContactComponent }
