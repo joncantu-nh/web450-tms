@@ -1,0 +1,24 @@
+<h2>All Projects</h2>
+@if (failed) {
+  <p role="alert">Unable to load projects. Please try again.</p>
+} @else if (!projects) {
+  <p role="status">Loading projects…</p>
+} @else if (!projects.length) {
+  <p>No projects yet.</p>
+} @else {
+  <table aria-label="All projects">
+    <thead>
+      <tr><th>Name</th><th>Description</th><th>Start date</th><th>End date</th></tr>
+    </thead>
+    <tbody>
+      @for (project of projects; track project.projectId) {
+        <tr>
+          <td>{{ project.name }}</td>
+          <td>{{ project.description || 'No description' }}</td>
+          <td>{{ project.startDate | date:'mediumDate':'UTC' }}</td>
+          <td>{{ project.endDate ? (project.endDate | date:'mediumDate':'UTC') : 'No end date' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
