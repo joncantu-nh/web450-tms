@@ -10,6 +10,9 @@ const groups = Object.entries(spec.paths).map(([route, definition]) => {
     if (!operation || !operation.tags?.some(tag => ['Tasks', 'Projects'].includes(tag))) {
       return [];
     }
+    const acceptsTaskId = operation.parameters?.some(parameter =>
+      parameter.$ref === '#/components/parameters/TaskLookupId');
+    const pathId = acceptsTaskId ? 'Path ID (taskId or MongoDB _id)' : 'Path ID (MongoDB _id)';
 
     // GET /api/tasks represents two user-facing operations in the TDD.
     return (operation['x-use-cases'] || [{ summary: operation.summary }]).map(useCase => ({
@@ -18,7 +21,7 @@ const groups = Object.entries(spec.paths).map(([route, definition]) => {
       status: useCase['x-implementation-status'] || operation['x-implementation-status'],
       input: useCase.query
         || (operation.requestBody ? (route.includes('{id}') ? 'Path ID + JSON body' : 'JSON request body')
-          : route.includes('{id}') ? 'Path ID (MongoDB _id)' : 'No request body'),
+          : route.includes('{id}') ? pathId : 'No request body'),
       responses: (useCase.responses || Object.keys(operation.responses)).join(', ')
     }));
   });
