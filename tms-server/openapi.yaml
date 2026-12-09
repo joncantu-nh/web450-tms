@@ -33,6 +33,14 @@ paths:
               example:
                 message: Hello from the Task Management System server!
   /api/tasks:
+    options:
+      tags: [Tasks]
+      operationId: preflightTasks
+      summary: Handle a browser preflight request for tasks
+      x-implementation-status: implemented
+      responses:
+        '204':
+          $ref: '#/components/responses/CorsPreflight'
     post:
       tags: [Tasks]
       operationId: addTask
@@ -139,7 +147,10 @@ paths:
       tags: [Tasks]
       operationId: getTask
       summary: Read a task by ID
-      x-implementation-status: planned
+      description: Returns one task by its numeric taskId or MongoDB _id.
+      x-implementation-status: implemented
+      parameters:
+        - $ref: '#/components/parameters/TaskLookupId'
       responses:
         '200':
           description: Task details
@@ -218,6 +229,14 @@ paths:
         '500':
           $ref: '#/components/responses/ServerError'
   /api/projects:
+    options:
+      tags: [Projects]
+      operationId: preflightProjects
+      summary: Handle a browser preflight request for projects
+      x-implementation-status: implemented
+      responses:
+        '204':
+          $ref: '#/components/responses/CorsPreflight'
     post:
       tags: [Projects]
       operationId: addProject
@@ -256,7 +275,7 @@ paths:
       x-implementation-status: implemented
       responses:
         '200':
-          description: Project list (empty array if no projects exist)
+          description: Projects in ascending projectId order (empty array if no projects exist)
           content:
             application/json:
               schema:
@@ -272,6 +291,21 @@ paths:
           $ref: '#/components/responses/ServerError'
 components:
   parameters:
+    TaskLookupId:
+      name: id
+      in: path
+      required: true
+      description: Numeric taskId from 1000 to 9007199254740991, or a 24-character MongoDB _id.
+      schema:
+        type: string
+        oneOf:
+          - pattern: '^[1-9][0-9]{3,15}$'
+          - pattern: '^[0-9a-fA-F]{24}$'
+      examples:
+        taskId:
+          value: '1000'
+        objectId:
+          value: 6aff9f336da5f7f275eb1d38
     TaskRecordId:
       name: id
       in: path
@@ -281,6 +315,15 @@ components:
         $ref: '#/components/schemas/ObjectId'
       example: 6aff9f336da5f7f275eb1d38
   responses:
+    CorsPreflight:
+      description: Cross-origin request settings, returned without a response body.
+      headers:
+        Access-Control-Allow-Origin:
+          schema: { type: string, const: '*' }
+        Access-Control-Allow-Methods:
+          schema: { type: string, example: 'GET, POST, PUT, DELETE, OPTIONS' }
+        Access-Control-Allow-Headers:
+          schema: { type: string, example: 'Origin, X-Requested-With, Content-Type, Accept' }
     BadRequest:
       description: Invalid request data or identifier
       content:
