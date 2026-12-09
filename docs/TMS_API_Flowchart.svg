@@ -46,9 +46,9 @@
 <rect x="390" y="225" width="342" height="42" rx="8" fill="#254b6e" stroke="none"/>
 <text x="561" y="252" class="route" text-anchor="middle">/api/tasks/{id}</text>
 <rect x="400" y="277" width="322" height="84" rx="8" fill="#ffffff" stroke="#ccd6e2"/>
-<text x="411" y="298" class="method" text-anchor="start">GET · planned</text>
+<text x="411" y="298" class="method" text-anchor="start">GET · implemented</text>
 <text x="411" y="320" class="label" text-anchor="start">Read a task by ID</text>
-<text x="411" y="337" class="status" text-anchor="start">Path ID (MongoDB _id)</text>
+<text x="411" y="337" class="status" text-anchor="start">Path ID (taskId or MongoDB _id)</text>
 <text x="411" y="353" class="status" text-anchor="start">HTTP responses: 200, 400, 404, 500</text>
 <rect x="400" y="371" width="322" height="84" rx="8" fill="#ffffff" stroke="#ccd6e2"/>
 <text x="411" y="392" class="method" text-anchor="start">PATCH · planned</text>
