@@ -97,3 +97,32 @@ describe('GET /api/tasks', () => {
     expect(response.body.type).toBe('error');
   });
 });
+
+describe('GET /api/tasks/:id', () => {
+  const task = {
+    _id: '6aff9f336da5f7f275eb1d38', taskId: 1000, title: 'Design',
+    description: 'Draft the layout', status: 'Pending', priority: 'High', projectId: 1000,
+    dueDate: '2026-12-15T00:00:00.000Z', dateCreated: '2026-12-01T00:00:00.000Z',
+    dateModified: '2026-12-02T00:00:00.000Z'
+  };
+  afterEach(() => jest.restoreAllMocks());
+
+  it('returns full details for an existing Task ID', async () => {
+    const find = jest.spyOn(Task, 'findOne').mockReturnValue({ lean: jest.fn().mockResolvedValue(task) });
+    await request(app).get('/api/tasks/1000').expect(200, task);
+    expect(find).toHaveBeenCalledWith({ taskId: 1000 });
+  });
+
+  it('rejects a malformed ID before querying', async () => {
+    const find = jest.spyOn(Task, 'findOne');
+    await request(app).get('/api/tasks/abc').expect(400);
+    expect(find).not.toHaveBeenCalled();
+  });
+
+  it('returns 404 when no task matches the ID', async () => {
+    jest.spyOn(Task, 'findOne').mockReturnValue({ lean: jest.fn().mockResolvedValue(null) });
+    const response = await request(app).get('/api/tasks/1001').expect(404);
+    expect(response.body.message).toBe('Task not found');
+  });
+
+});

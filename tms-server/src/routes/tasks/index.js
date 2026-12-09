@@ -42,4 +42,22 @@ router.get('/', (req, res, next) => mongo(async () => {
   res.json(tasks);
 }, next));
 
+router.get('/:id', (req, res, next) => {
+  const { id } = req.params;
+  let filter;
+  if (/^[0-9a-f]{24}$/i.test(id)) {
+    filter = { _id: id };
+  } else if (/^[1-9]\d*$/.test(id) && Number.isSafeInteger(Number(id)) && Number(id) >= 1000) {
+    filter = { taskId: Number(id) };
+  } else {
+    return next(createError(400, 'Enter a valid task ID or MongoDB ObjectId.'));
+  }
+
+  return mongo(async () => {
+    const task = await Task.findOne(filter).lean();
+    if (!task) return next(createError(404, 'Task not found'));
+    res.json(task);
+  }, next);
+});
+
 module.exports = router;

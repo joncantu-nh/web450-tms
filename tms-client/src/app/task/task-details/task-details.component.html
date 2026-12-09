@@ -1,0 +1,21 @@
+<h2>Task Details</h2>
+@if (view$ | async; as view) {
+  @if (view.state === 'loading') {
+    <p role="status">Loading task…</p>
+  } @else if (view.state === 'error') {
+    <p role="alert">{{ view.message }}</p>
+  } @else {
+    <h3>{{ view.task.title }}</h3>
+    <dl>
+      <dt>Task ID</dt><dd>{{ view.task.taskId }}</dd>
+      <dt>Project ID</dt><dd>{{ view.task.projectId }}</dd>
+      <dt>Description</dt><dd class="description">{{ view.task.description || 'No description' }}</dd>
+      <dt>Status</dt><dd>{{ view.task.status }}</dd>
+      <dt>Priority</dt><dd>{{ view.task.priority }}</dd>
+      <dt>Due date</dt><dd>{{ (view.task.dueDate | date:'mediumDate':'UTC') || 'No due date' }}</dd>
+      <dt>Created</dt><dd>{{ view.task.dateCreated | date:'medium':'UTC' }} UTC</dd>
+      <dt>Last updated</dt><dd>{{ view.task.dateModified | date:'medium':'UTC' }} UTC</dd>
+    </dl>
+  }
+}
+<a routerLink="/tasks">Back to tasks</a>

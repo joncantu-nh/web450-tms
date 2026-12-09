@@ -22,6 +22,13 @@ export interface AddTaskDTO {
   projectId: number;
 }
 
+export interface TaskDetails extends TaskListItem {
+  _id: string;
+  description?: string;
+  dateCreated: string;
+  dateModified: string;
+}
+
 export interface AddTaskResponse {
   message: string;
   taskId: number;
@@ -37,5 +44,9 @@ export class TaskService {
 
   listTasks() {
     return this.http.get<TaskListItem[]>(environment.apiBaseUrl + '/api/tasks');
+  }
+
+  getTask(id: string) {
+    return this.http.get<TaskDetails>(`${environment.apiBaseUrl}/api/tasks/${encodeURIComponent(id)}`);
   }
 }
