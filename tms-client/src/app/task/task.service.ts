@@ -22,6 +22,8 @@ export interface AddTaskDTO {
   projectId: number;
 }
 
+export type TaskChanges = Partial<Omit<AddTaskDTO, 'dueDate'>> & { dueDate?: string | null };
+
 export interface TaskDetails extends TaskListItem {
   _id: string;
   description?: string;
@@ -40,6 +42,10 @@ export class TaskService {
 
   addTask(task: AddTaskDTO) {
     return this.http.post<AddTaskResponse>(`${environment.apiBaseUrl}/api/tasks`, task);
+  }
+
+  updateTask(id: string, changes: TaskChanges) {
+    return this.http.patch<AddTaskResponse>(`${environment.apiBaseUrl}/api/tasks/${encodeURIComponent(id)}`, changes);
   }
 
   listTasks() {
