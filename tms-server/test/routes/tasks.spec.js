@@ -126,3 +126,28 @@ describe('GET /api/tasks/:id', () => {
   });
 
 });
+
+describe('PATCH /api/tasks/:id', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('updates only the requested fields and clears a removed due date', async () => {
+    const update = jest.spyOn(Task, 'findOneAndUpdate').mockResolvedValue({ taskId: 1000 });
+    await request(app).patch('/api/tasks/1000').send({ status: 'Completed', dueDate: null })
+      .expect(200, { message: 'Task updated successfully', taskId: 1000 });
+    expect(update).toHaveBeenCalledWith({ taskId: 1000 },
+      { $set: { status: 'Completed' }, $unset: { dueDate: 1 } }, { runValidators: true });
+  });
+
+  it('rejects invalid edits before writing to the database', async () => {
+    const update = jest.spyOn(Task, 'findOneAndUpdate').mockResolvedValue(null);
+    for (const body of [{}, { title: ' ' }, { priority: 'Urgent' }, { status: 'Done' }, { taskId: 1001 }]) {
+      await request(app).patch('/api/tasks/1000').send(body).expect(400);
+    }
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  it('returns a conflict when another task has the same title', async () => {
+    jest.spyOn(Task, 'findOneAndUpdate').mockRejectedValue({ code: 11000, keyPattern: { title: 1 } });
+    await request(app).patch('/api/tasks/1000').send({ title: 'Design' }).expect(409);
+  });
+});
