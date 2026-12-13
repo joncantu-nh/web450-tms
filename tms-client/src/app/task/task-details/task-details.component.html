@@ -16,6 +16,7 @@
       <dt>Created</dt><dd>{{ view.task.dateCreated | date:'medium':'UTC' }} UTC</dd>
       <dt>Last updated</dt><dd>{{ view.task.dateModified | date:'medium':'UTC' }} UTC</dd>
     </dl>
+    <p><a [routerLink]="['/tasks', view.task.taskId, 'edit']">Edit task</a></p>
   }
 }
 <a routerLink="/tasks">Back to tasks</a>
