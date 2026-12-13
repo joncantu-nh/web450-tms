@@ -3,7 +3,7 @@ const createError = require('http-errors');
 const { Task } = require('../../models/task');
 const { Project } = require('../../models/project');
 const { mongo } = require('../../utils/mongo');
-const { ajv, validateAddTask } = require('../../schemas');
+const { ajv, validateAddTask, validateUpdateTask } = require('../../schemas');
 
 const router = express.Router();
 
@@ -42,8 +42,11 @@ router.get('/', (req, res, next) => mongo(async () => {
   res.json(tasks);
 }, next));
 
-router.get('/:id', (req, res, next) => {
-  const { id } = req.params;
+router.options('/:id', (req, res) => {
+  res.set('Access-Control-Allow-Methods', 'GET, PATCH, OPTIONS').sendStatus(204);
+});
+
+router.param('id', (req, res, next, id) => {
   let filter;
   if (/^[0-9a-f]{24}$/i.test(id)) {
     filter = { _id: id };
@@ -53,10 +56,45 @@ router.get('/:id', (req, res, next) => {
     return next(createError(400, 'Enter a valid task ID or MongoDB ObjectId.'));
   }
 
+  req.taskFilter = filter;
+  next();
+});
+
+router.get('/:id', (req, res, next) => {
   return mongo(async () => {
-    const task = await Task.findOne(filter).lean();
+    const task = await Task.findOne(req.taskFilter).lean();
     if (!task) return next(createError(404, 'Task not found'));
     res.json(task);
+  }, next);
+});
+
+router.patch('/:id', (req, res, next) => {
+  if (!validateUpdateTask(req.body)) {
+    return next(createError(400, ajv.errorsText(validateUpdateTask.errors)));
+  }
+
+  return mongo(async () => {
+    const changes = { ...req.body };
+    if (changes.title) changes.title = changes.title.trim();
+    if (changes.projectId !== undefined && !await Project.exists({ projectId: changes.projectId })) {
+      return next(createError(404, 'Project not found'));
+    }
+
+    const update = { $set: changes };
+    if (changes.dueDate === null) {
+      delete changes.dueDate;
+      update.$unset = { dueDate: 1 };
+    }
+    try {
+      const task = await Task.findOneAndUpdate(req.taskFilter, update, { runValidators: true });
+      if (!task) return next(createError(404, 'Task not found'));
+      res.json({ message: 'Task updated successfully', taskId: task.taskId });
+    } catch (error) {
+      if (error.code === 11000 && error.keyPattern?.title) {
+        return next(createError(409, 'A task with that title already exists'));
+      }
+      throw error;
+    }
   }, next);
 });
 
