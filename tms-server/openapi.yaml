@@ -172,7 +172,9 @@ paths:
       operationId: updateTask
       summary: Update a task
       description: Update supplied fields only. The server updates dateModified. IDs and creation timestamps are immutable.
-      x-implementation-status: planned
+      x-implementation-status: implemented
+      parameters:
+        - $ref: '#/components/parameters/TaskLookupId'
       requestBody:
         required: true
         content:
@@ -459,7 +461,10 @@ components:
         priority:
           $ref: '#/components/schemas/TaskPriority'
         dueDate:
-          $ref: '#/components/schemas/ProjectDate'
+          description: Send null to remove the due date.
+          anyOf:
+            - $ref: '#/components/schemas/ProjectDate'
+            - type: 'null'
         projectId:
           $ref: '#/components/schemas/SequentialId'
     Task:
