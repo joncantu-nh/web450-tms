@@ -28,7 +28,7 @@ const addProjectSchema = {
 
 const validateAddProject = ajv.compile(addProjectSchema);
 
-const validateAddTask = ajv.compile({
+const taskSchema = {
   type: 'object',
   properties: {
     title: { type: 'string', pattern: '\\S' },
@@ -40,6 +40,17 @@ const validateAddTask = ajv.compile({
   },
   required: ['title', 'status', 'priority', 'projectId'],
   additionalProperties: false
+};
+
+const validateAddTask = ajv.compile(taskSchema);
+const validateUpdateTask = ajv.compile({
+  ...taskSchema,
+  required: [],
+  minProperties: 1,
+  properties: {
+    ...taskSchema.properties,
+    dueDate: { anyOf: [taskSchema.properties.dueDate, { type: 'null' }] }
+  }
 });
 
-module.exports = { ajv, validateAddProject, validateAddTask };
+module.exports = { ajv, validateAddProject, validateAddTask, validateUpdateTask };
