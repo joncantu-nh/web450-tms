@@ -1,0 +1,32 @@
+<section class="task-add">
+  <h2>Edit Task</h2>
+  @if (error) { <p class="error" role="alert">{{ error }}</p> }
+  @if (loading && !error) { <p role="status">Loading task…</p> }
+  @if (!loading) {
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <label for="title">Title</label>
+      <input id="title" formControlName="title" required>
+      @if (form.controls.title.invalid) { <span class="error">Enter a task title.</span> }
+      <label for="description">Description</label>
+      <textarea id="description" formControlName="description" rows="3"></textarea>
+      <label for="project">Project</label>
+      <select id="project" formControlName="projectId" required>
+        @for (project of projects; track project.projectId) {
+          <option [ngValue]="project.projectId">{{ project.name }}</option>
+        }
+      </select>
+      <label for="status">Status</label>
+      <select id="status" formControlName="status" required>
+        @for (status of statuses; track status) { <option [value]="status">{{ status }}</option> }
+      </select>
+      <label for="priority">Priority</label>
+      <select id="priority" formControlName="priority" required>
+        @for (priority of priorities; track priority) { <option [value]="priority">{{ priority }}</option> }
+      </select>
+      <label for="dueDate">Due date</label>
+      <input type="date" id="dueDate" formControlName="dueDate">
+      <button type="submit" [disabled]="form.invalid || saving">{{ saving ? 'Saving…' : 'Save changes' }}</button>
+    </form>
+  }
+  <a [routerLink]="['/tasks', id]">Back to task details</a>
+</section>
