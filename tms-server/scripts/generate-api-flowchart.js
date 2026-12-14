@@ -20,7 +20,7 @@ const groups = Object.entries(spec.paths).map(([route, definition]) => {
       summary: useCase.summary,
       status: useCase['x-implementation-status'] || operation['x-implementation-status'],
       input: useCase.query
-        || (operation.requestBody ? (route.includes('{id}') ? 'Path ID + JSON body' : 'JSON request body')
+        || (operation.requestBody ? (route.includes('{id}') ? `${pathId} + JSON body` : 'JSON request body')
           : route.includes('{id}') ? pathId : 'No request body'),
       responses: (useCase.responses || Object.keys(operation.responses)).join(', ')
     }));

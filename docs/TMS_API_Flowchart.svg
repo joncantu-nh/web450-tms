@@ -51,9 +51,9 @@
 <text x="411" y="337" class="status" text-anchor="start">Path ID (taskId or MongoDB _id)</text>
 <text x="411" y="353" class="status" text-anchor="start">HTTP responses: 200, 400, 404, 500</text>
 <rect x="400" y="371" width="322" height="84" rx="8" fill="#ffffff" stroke="#ccd6e2"/>
-<text x="411" y="392" class="method" text-anchor="start">PATCH · planned</text>
+<text x="411" y="392" class="method" text-anchor="start">PATCH · implemented</text>
 <text x="411" y="414" class="label" text-anchor="start">Update a task</text>
-<text x="411" y="431" class="status" text-anchor="start">Path ID + JSON body</text>
+<text x="411" y="431" class="status" text-anchor="start">Path ID (taskId or MongoDB _id) + JSON body</text>
 <text x="411" y="447" class="status" text-anchor="start">HTTP responses: 200, 400, 404, 409, 500</text>
 <rect x="400" y="465" width="322" height="84" rx="8" fill="#ffffff" stroke="#ccd6e2"/>
 <text x="411" y="486" class="method" text-anchor="start">DELETE · planned</text>

@@ -143,6 +143,26 @@ paths:
   /api/tasks/{id}:
     parameters:
       - $ref: '#/components/parameters/TaskRecordId'
+    options:
+      tags: [Tasks]
+      operationId: preflightTaskById
+      summary: Handle a browser preflight request for a task
+      description: Allows a cross-origin PATCH request for a valid task identifier.
+      x-implementation-status: implemented
+      parameters:
+        - $ref: '#/components/parameters/TaskLookupId'
+      responses:
+        '204':
+          description: Cross-origin request settings for this task route, returned without a response body.
+          headers:
+            Access-Control-Allow-Origin:
+              schema: { type: string, const: '*' }
+            Access-Control-Allow-Methods:
+              schema: { type: string, const: 'GET, PATCH, OPTIONS' }
+            Access-Control-Allow-Headers:
+              schema: { type: string, example: 'Origin, X-Requested-With, Content-Type, Accept' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
     get:
       tags: [Tasks]
       operationId: getTask
@@ -171,7 +191,12 @@ paths:
       tags: [Tasks]
       operationId: updateTask
       summary: Update a task
-      description: Update supplied fields only. The server updates dateModified. IDs and creation timestamps are immutable.
+      description: |
+        Identify the task by its numeric taskId or MongoDB _id. Supply at least
+        one editable field. Omitted fields keep their current values. Send
+        dueDate as null to remove it. The server trims a supplied title,
+        verifies that a supplied projectId exists, and updates dateModified.
+        The server manages task identifiers and timestamps.
       x-implementation-status: implemented
       parameters:
         - $ref: '#/components/parameters/TaskLookupId'
@@ -181,9 +206,15 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/UpdateTask'
-            example:
-              status: In Progress
-              priority: Medium
+            examples:
+              updateStatus:
+                summary: Change the task status
+                value:
+                  status: In Progress
+              clearDueDate:
+                summary: Remove the task due date
+                value:
+                  dueDate: null
       responses:
         '200':
           description: Task updated
@@ -202,10 +233,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-              example:
-                type: error
-                status: 404
-                message: Task or associated project not found
+              examples:
+                taskNotFound:
+                  value:
+                    type: error
+                    status: 404
+                    message: Task not found
+                projectNotFound:
+                  value:
+                    type: error
+                    status: 404
+                    message: Project not found
         '409':
           $ref: '#/components/responses/DuplicateTitle'
         '500':
