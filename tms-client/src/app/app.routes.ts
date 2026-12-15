@@ -16,6 +16,10 @@ export const routes: Routes = [
   },
   { path: 'tasks', component: TaskListComponent },
   { path: 'tasks/add', component: TaskAddComponent },
+  {
+    path: 'tasks/search',
+    loadComponent: () => import('./task/task-search/task-search.component').then(m => m.TaskSearchComponent)
+  },
   { path: 'tasks/:id/edit', component: TaskEditComponent },
   { path: 'tasks/:id', component: TaskDetailsComponent },
   { path: 'projects', component: ProjectListComponent },
