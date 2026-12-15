@@ -1,64 +1,21 @@
 import { Component } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   template: `
-    <div class="container">
-      <header>
-        <h1>Welcome to the MEAN Task Management System!</h1>
-      </header>
-      <nav>
-        <ul>
-          <li><a routerLink="/">Home</a></li>
-          <li><a routerLink="/tasks">Tasks</a></li>
-          <li><a routerLink="/tasks/add">Add Task</a></li>
-          <li><a routerLink="/projects">Projects</a></li>
-          <li><a routerLink="/projects/add">Add Project</a></li>
-          <li><a routerLink="/about">About</a></li>
-          <li><a routerLink="/contact">Contact</a></li>
-        </ul>
-      </nav>
-      <main>
-        <section>
-          <router-outlet />
-        </section>
-      </main>
-      <footer>
-        <p>&copy; Cantu & Casillas Consulting</p>
-      </footer>
-    </div>
-  `,
-  styles: `
-    .container {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      text-align: center;
-      padding: 0;
-      margin: 0 auto;
-    }
-
-    header, footer {
-      background-color: #f8f9fa;
-      padding: 10px 0;
-    }
-
-    nav ul {
-      list-style-type: none;
-      padding: 0;
-    }
-
-    nav ul li {
-      display: inline;
-      margin-right: 10px;
-    }
-
-    main {
-      flex: 1;
-    }
+    <header><h1 class="wrap"><a routerLink="/">Task Management System</a></h1></header>
+    <nav class="wrap" aria-label="Main">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" ariaCurrentWhenActive="page">Home</a>
+      <a routerLink="/tasks" routerLinkActive="active" ariaCurrentWhenActive="page">Tasks</a>
+      <a routerLink="/projects" routerLinkActive="active" ariaCurrentWhenActive="page">Projects</a>
+      <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page">About</a>
+      <a routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page">Contact</a>
+    </nav>
+    <main class="wrap"><router-outlet /></main>
+    <footer class="wrap">&copy; Cantu &amp; Casillas Consulting</footer>
   `
 })
 export class AppComponent {
