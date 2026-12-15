@@ -20,8 +20,7 @@ function validDate(control: AbstractControl) {
   selector: 'app-task-add',
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
-  templateUrl: './task-add.component.html',
-  styleUrl: './task-add.component.css'
+  templateUrl: './task-add.component.html'
 })
 export class TaskAddComponent implements OnInit {
   statuses = Object.values(TaskStatus);
