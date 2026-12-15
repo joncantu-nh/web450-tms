@@ -1,35 +1,52 @@
 import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { RouterLink } from '@angular/router';
 import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   template: `
     <h2>Welcome!</h2>
-    <p><strong>Server message:</strong> {{ serverMessage }}</p>
-    <p><a [href]="apiHelpUrl" target="_blank" rel="noopener">API Help</a></p>
-  `,
-  styles: ``
+    <section class="panel">
+      <h3>Welcome to the MEAN Task Management System!</h3>
+      <p>Keep track of project work from the first task to the final handoff.</p>
+      <div class="shortcuts">
+        <a routerLink="/tasks"><strong>Tasks <span aria-hidden="true">→</span></strong>Create, find, and update tasks.</a>
+        <a routerLink="/projects"><strong>Projects <span aria-hidden="true">→</span></strong>View projects and their schedules.</a>
+      </div>
+      <div class="actions">
+        <a class="button" routerLink="/projects/add">+ Add project</a>
+        <a class="secondary" routerLink="/tasks/add">+ New task</a>
+      </div>
+    </section>
+    <div class="connection">
+      @if (failed) {
+        <span role="alert">Unable to reach the server.</span>
+        <button class="secondary" (click)="connect()">Retry</button>
+      } @else {
+        <span role="status">{{ serverMessage }}</span>
+      }
+      <a [href]="apiHelpUrl" target="_blank" rel="noopener">API Help ↗</a>
+    </div>
+  `
 })
 export class HomeComponent {
-  serverMessage: string;
   readonly apiHelpUrl = `${environment.apiBaseUrl}/api-docs/`;
+  serverMessage = '';
+  failed = false;
 
   constructor(private http: HttpClient) {
-    this.serverMessage = '';
+    this.connect();
+  }
 
-    // Simulate a server request that takes 2 seconds to complete
-    setTimeout(() => {
-      this.http.get(`${environment.apiBaseUrl}/api`).subscribe({
-        next: (res: any) => {
-          this.serverMessage = res['message'];
-        },
-        error: (err) => {
-          this.serverMessage = 'Error loading server message';
-        }
-      });
-    }, 2000);
+  connect() {
+    this.failed = false;
+    this.serverMessage = 'Connecting to server…';
+    this.http.get<{message: string}>(`${environment.apiBaseUrl}/api`).subscribe({
+      next: result => this.serverMessage = result.message,
+      error: () => this.failed = true
+    });
   }
 }
