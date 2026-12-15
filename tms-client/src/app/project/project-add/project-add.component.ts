@@ -22,8 +22,7 @@ function dateOrder(control: AbstractControl) {
   selector: 'app-project-add',
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
-  templateUrl: './project-add.component.html',
-  styleUrl: './project-add.component.css'
+  templateUrl: './project-add.component.html'
 })
 export class ProjectAddComponent {
   projectForm = this.fb.nonNullable.group({
