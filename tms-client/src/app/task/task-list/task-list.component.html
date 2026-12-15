@@ -2,7 +2,10 @@
 <section class="panel">
   <div class="toolbar">
     <h3>Task list</h3>
-    <a class="button" routerLink="/tasks/add">+ New task</a>
+    <div class="actions">
+      <a class="button secondary" routerLink="/tasks/search">Search tasks</a>
+      <a class="button" routerLink="/tasks/add">+ New task</a>
+    </div>
   </div>
 <form class="lookup" [formGroup]="lookupForm" (ngSubmit)="findTask()">
   <label for="task-id">Task ID</label>
