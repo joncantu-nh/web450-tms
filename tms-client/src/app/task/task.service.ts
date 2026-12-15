@@ -48,8 +48,8 @@ export class TaskService {
     return this.http.patch<AddTaskResponse>(`${environment.apiBaseUrl}/api/tasks/${encodeURIComponent(id)}`, changes);
   }
 
-  listTasks() {
-    return this.http.get<TaskListItem[]>(environment.apiBaseUrl + '/api/tasks');
+  listTasks(params: { taskTitle?: string; taskDueDate?: string } = {}) {
+    return this.http.get<TaskListItem[]>(environment.apiBaseUrl + '/api/tasks', { params });
   }
 
   getTask(id: string) {
