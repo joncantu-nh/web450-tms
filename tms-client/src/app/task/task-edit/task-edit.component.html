@@ -1,32 +1,48 @@
-<section class="task-add">
-  <h2>Edit Task</h2>
+<h2>Edit Task</h2>
+<section class="panel">
   @if (error) { <p class="error" role="alert">{{ error }}</p> }
   @if (loading && !error) { <p role="status">Loading task…</p> }
+  @if (loading && error) { <a [routerLink]="['/tasks', id]">Back to task details</a> }
   @if (!loading) {
-    <form [formGroup]="form" (ngSubmit)="save()">
+    <form class="editor" [formGroup]="form" (ngSubmit)="save()">
+    <div class="field title">
       <label for="title">Title</label>
-      <input id="title" formControlName="title" required>
-      @if (form.controls.title.invalid) { <span class="error">Enter a task title.</span> }
-      <label for="description">Description</label>
-      <textarea id="description" formControlName="description" rows="3"></textarea>
+        <input id="title" formControlName="title" required>
+        @if (form.controls.title.invalid) { <span class="error">Enter a task title.</span> }
+    </div>
+    <div class="field project">
       <label for="project">Project</label>
-      <select id="project" formControlName="projectId" required>
-        @for (project of projects; track project.projectId) {
-          <option [ngValue]="project.projectId">{{ project.name }}</option>
-        }
-      </select>
+        <select id="project" formControlName="projectId" required>
+          @for (project of projects; track project.projectId) {
+            <option [ngValue]="project.projectId">{{ project.name }}</option>
+          }
+        </select>
+    </div>
+    <div class="field status">
       <label for="status">Status</label>
-      <select id="status" formControlName="status" required>
-        @for (status of statuses; track status) { <option [value]="status">{{ status }}</option> }
-      </select>
+        <select id="status" formControlName="status" required>
+          @for (status of statuses; track status) { <option [value]="status">{{ status }}</option> }
+        </select>
+    </div>
+    <div class="field priority">
       <label for="priority">Priority</label>
-      <select id="priority" formControlName="priority" required>
-        @for (priority of priorities; track priority) { <option [value]="priority">{{ priority }}</option> }
-      </select>
+        <select id="priority" formControlName="priority" required>
+          @for (priority of priorities; track priority) { <option [value]="priority">{{ priority }}</option> }
+        </select>
+    </div>
+    <div class="field dueDate">
       <label for="dueDate">Due date</label>
-      <input type="date" id="dueDate" formControlName="dueDate">
+        <input type="date" id="dueDate" formControlName="dueDate">
+    </div>
+    <div class="field description">
+      <label for="description">Description</label>
+        <textarea id="description" formControlName="description" rows="3"></textarea>
+    </div>
+    <div class="actions">
       <button type="submit" [disabled]="form.invalid || saving">{{ saving ? 'Saving…' : 'Save changes' }}</button>
+      <a class="secondary" [routerLink]="['/tasks', id]">Cancel</a>
+    </div>
     </form>
   }
-  <a [routerLink]="['/tasks', id]">Back to task details</a>
+
 </section>

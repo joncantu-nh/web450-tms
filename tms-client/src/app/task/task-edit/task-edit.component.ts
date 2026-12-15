@@ -12,8 +12,7 @@ import { TaskChanges, TaskService } from '../task.service';
   selector: 'app-task-edit',
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
-  templateUrl: './task-edit.component.html',
-  styleUrl: '../task-add/task-add.component.css'
+  templateUrl: './task-edit.component.html'
 })
 export class TaskEditComponent implements OnInit {
   private readonly tasks = inject(TaskService);
