@@ -10,13 +10,7 @@ type TaskView = { state: 'loading' } | { state: 'ready'; task: TaskDetails } | {
   selector: 'app-task-details',
   standalone: true,
   imports: [AsyncPipe, DatePipe, RouterLink],
-  templateUrl: './task-details.component.html',
-  styles: [`
-    :host { display: block; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; text-align: left; }
-    dt { font-weight: 600; }
-    dd { margin: 0 0 .75rem; overflow-wrap: anywhere; }
-    .description { white-space: pre-wrap; }
-  `]
+  templateUrl: './task-details.component.html'
 })
 export class TaskDetailsComponent {
   private readonly route = inject(ActivatedRoute);
