@@ -1,0 +1,39 @@
+<h2>Search Tasks</h2>
+<section class="panel">
+  <form class="editor" [formGroup]="form" (ngSubmit)="search()">
+    <div class="field">
+      <label for="taskTitle">Task title</label>
+      <input id="taskTitle" formControlName="taskTitle" placeholder="All or part of a title">
+    </div>
+    <div class="field">
+      <label for="taskDueDate">Due date</label>
+      <input id="taskDueDate" type="date" formControlName="taskDueDate">
+    </div>
+    <div class="actions">
+      <button type="submit" [disabled]="loading">{{ loading ? 'Searching…' : 'Search' }}</button>
+      <a class="button secondary" routerLink="/tasks">All tasks</a>
+    </div>
+  </form>
+  @if (error) {
+    <p role="alert">{{ error }}</p>
+  } @else if (results) {
+    @if (results.length) {
+      <div class="scroll">
+        <table aria-label="Search results">
+          <thead><tr><th>Title</th><th>Status</th><th>Due date</th></tr></thead>
+          <tbody>
+            @for (task of results; track task.taskId) {
+              <tr>
+                <td><a [routerLink]="['/tasks', task.taskId]">{{ task.title }}</a></td>
+                <td>{{ task.status }}</td>
+                <td>{{ task.dueDate ? (task.dueDate | date:'mediumDate':'UTC') : 'No due date' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p role="status">No tasks match your search.</p>
+    }
+  }
+</section>
