@@ -1,12 +1,18 @@
 <h2>All Projects</h2>
+<section class="panel">
+  <div class="toolbar">
+    <h3>Project directory</h3>
+    <a class="button" routerLink="/projects/add">+ Add project</a>
+  </div>
 @if (failed) {
   <p role="alert">Unable to load projects. Please try again.</p>
+  <button class="secondary" (click)="load()">Retry</button>
 } @else if (!projects) {
   <p role="status">Loading projects…</p>
 } @else if (!projects.length) {
   <p>No projects yet.</p>
 } @else {
-  <table aria-label="All projects">
+  <div class="scroll"><table aria-label="All projects">
     <thead>
       <tr><th>Name</th><th>Description</th><th>Start date</th><th>End date</th></tr>
     </thead>
@@ -20,5 +26,6 @@
         </tr>
       }
     </tbody>
-  </table>
+  </table></div>
 }
+</section>
