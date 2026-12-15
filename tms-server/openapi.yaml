@@ -89,15 +89,10 @@ paths:
     get:
       tags: [Tasks]
       operationId: listTasks
-      summary: List tasks (search planned)
+      summary: List or search tasks
       description: |
-        Return all tasks in ascending taskId order. An empty result is an empty array.
-
-        Planned search functionality (not yet implemented): search by task title,
-        due date, or both. A title filter will perform a case-insensitive substring
-        match; a due-date filter will match the UTC calendar date. Both filters
-        must match when supplied together. The current endpoint ignores these filters
-        and does not yet validate them.
+        Return tasks in ascending taskId order, or an empty array for no matches.
+        Match a case-insensitive title substring, a UTC due date, or both.
       x-implementation-status: implemented
       x-use-cases:
         - summary: List all tasks
@@ -105,11 +100,11 @@ paths:
           responses: ['200', '500']
         - summary: Search tasks
           query: taskTitle, taskDueDate
-          x-implementation-status: planned
+          x-implementation-status: implemented
       parameters:
         - name: taskTitle
           in: query
-          description: Planned search filter; currently ignored.
+          description: Case-insensitive title substring.
           schema:
             type: string
             minLength: 1
@@ -117,13 +112,13 @@ paths:
           example: documentation
         - name: taskDueDate
           in: query
-          description: Planned search filter; currently ignored.
+          description: UTC calendar date.
           schema:
             $ref: '#/components/schemas/CalendarDate'
           example: '2026-12-01'
       responses:
         '200':
-          description: Tasks in ascending task ID order (filtered results planned)
+          description: Tasks in ascending task ID order
           content:
             application/json:
               schema:
@@ -137,7 +132,6 @@ paths:
                   value: []
         '400':
           $ref: '#/components/responses/BadRequest'
-          description: Planned response for invalid search filters; not currently returned by this operation.
         '500':
           $ref: '#/components/responses/ServerError'
   /api/tasks/{id}:
