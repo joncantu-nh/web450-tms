@@ -8,14 +8,7 @@ import { TaskListItem, TaskService } from '../task.service';
   selector: 'app-task-list',
   standalone: true,
   imports: [DatePipe, ReactiveFormsModule, RouterLink],
-  templateUrl: './task-list.component.html',
-  styles: [`
-    :host { display: block; margin: 2rem auto; max-width: 60rem; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th, td { padding: .65rem; border-bottom: 1px solid #ccc; }
-    form { margin-bottom: 1rem; }
-    input, button { margin: .25rem; }
-  `]
+  templateUrl: './task-list.component.html'
 })
 export class TaskListComponent implements OnInit {
   tasks?: TaskListItem[];
@@ -36,6 +29,11 @@ export class TaskListComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.load();
+  }
+
+  load() {
+    this.failed = false;
     this.taskService.listTasks().subscribe({
       next: tasks => this.tasks = tasks,
       error: () => this.failed = true

@@ -1,5 +1,10 @@
 <h2>All Tasks</h2>
-<form [formGroup]="lookupForm" (ngSubmit)="findTask()">
+<section class="panel">
+  <div class="toolbar">
+    <h3>Task list</h3>
+    <a class="button" routerLink="/tasks/add">+ New task</a>
+  </div>
+<form class="lookup" [formGroup]="lookupForm" (ngSubmit)="findTask()">
   <label for="task-id">Task ID</label>
   <input id="task-id" type="text" inputmode="numeric" formControlName="taskId"
     placeholder="e.g. 1000" [attr.aria-describedby]="taskId.touched && taskId.invalid ? 'task-id-error' : null"
@@ -11,12 +16,13 @@
 </form>
 @if (failed) {
   <p role="alert">Unable to load tasks. Please try again.</p>
+  <button class="secondary" (click)="load()">Retry</button>
 } @else if (!tasks) {
   <p role="status">Loading tasks…</p>
 } @else if (!tasks.length) {
   <p>No tasks yet.</p>
 } @else {
-  <table aria-label="All tasks">
+  <div class="scroll"><table aria-label="All tasks">
     <thead>
       <tr><th>Task ID</th><th>Title</th><th>Status</th><th>Priority</th><th>Due date</th><th>Project ID</th></tr>
     </thead>
@@ -24,11 +30,12 @@
       @for (task of tasks; track task.taskId) {
         <tr>
           <td>{{ task.taskId }}</td><td><a [routerLink]="['/tasks', task.taskId]">{{ task.title }}</a></td>
-          <td>{{ task.status }}</td><td>{{ task.priority }}</td>
+          <td><span class="status" [attr.data-status]="task.status">{{ task.status }}</span></td><td>{{ task.priority }}</td>
           <td>{{ task.dueDate ? (task.dueDate | date:'mediumDate':'UTC') : 'No due date' }}</td>
           <td>{{ task.projectId }}</td>
         </tr>
       }
     </tbody>
-  </table>
+  </table></div>
 }
+</section>
