@@ -5,19 +5,13 @@ import { Component } from '@angular/core';
   standalone: true,
   template: `
     <h2>About</h2>
+    <section class="panel prose">
     <p>The Task Management System (TMS) helps individuals and teams organize
       projects and track their tasks, priorities, and progress.</p>
-    <p>We are developing TMS as a greenfield project for Bellevue University's
+    <p>We built TMS for Bellevue University's
       WEB450 course using MongoDB, Express, Angular, and Node.js.</p>
     <p>Developed by Jonathan Cantu and Maxine Casillas.</p>
-  `,
-  styles: `
-    :host {
-      display: block;
-      max-width: 42rem;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
+    </section>
   `
 })
 export class AboutComponent {}
