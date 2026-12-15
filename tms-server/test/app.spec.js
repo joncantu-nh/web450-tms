@@ -34,7 +34,7 @@ describe('app.js', () => {
     expect(listTasks['x-implementation-status']).toBe('implemented');
     expect(listTasks['x-use-cases']).toEqual([
       expect.objectContaining({ summary: 'List all tasks', 'x-implementation-status': 'implemented' }),
-      expect.objectContaining({ summary: 'Search tasks', 'x-implementation-status': 'planned' })
+      expect.objectContaining({ summary: 'Search tasks', 'x-implementation-status': 'implemented' })
     ]);
   });
 
