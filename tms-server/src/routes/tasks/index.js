@@ -37,10 +37,33 @@ router.post('/', async (req, res, next) => {
   }, next);
 });
 
-router.get('/', (req, res, next) => mongo(async () => {
-  const tasks = await Task.find({}).sort({ taskId: 1 }).lean();
-  res.json(tasks);
-}, next));
+router.get('/', (req, res, next) => {
+  const { taskTitle, taskDueDate } = req.query;
+  const filter = {};
+  if (taskTitle !== undefined) {
+    if (typeof taskTitle !== 'string' || !taskTitle.trim()) {
+      return next(createError(400, 'Enter a task title.'));
+    }
+    const literal = taskTitle.trim().replace(/[.*+?^$()|[\]{}\\]/g, '\\$&');
+    filter.title = new RegExp(literal, 'i');
+  }
+  if (taskDueDate !== undefined) {
+    if (typeof taskDueDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(taskDueDate)) {
+      return next(createError(400, 'Use YYYY-MM-DD for the due date.'));
+    }
+    const start = new Date(taskDueDate);
+    if (!Number.isFinite(start.getTime()) || start.toISOString().slice(0, 10) !== taskDueDate) {
+      return next(createError(400, 'Enter a valid due date.'));
+    }
+    const end = new Date(start);
+    end.setUTCDate(end.getUTCDate() + 1);
+    filter.dueDate = { $gte: start, $lt: end };
+  }
+  return mongo(async () => {
+    const tasks = await Task.find(filter).sort({ taskId: 1 }).lean();
+    res.json(tasks);
+  }, next);
+});
 
 router.options('/:id', (req, res) => {
   res.set('Access-Control-Allow-Methods', 'GET, PATCH, OPTIONS').sendStatus(204);
