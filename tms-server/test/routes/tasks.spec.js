@@ -151,3 +151,35 @@ describe('PATCH /api/tasks/:id', () => {
     await request(app).patch('/api/tasks/1000').send({ title: 'Design' }).expect(409);
   });
 });
+
+describe('GET /api/tasks search', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  function mockSearch(results) {
+    return jest.spyOn(Task, 'find').mockReturnValue({
+      sort: () => ({ lean: async () => results })
+    });
+  }
+
+  it('matches title fragments literally and ignores case', async () => {
+    const tasks = [{ taskId: 1000, title: 'Review v1.2' }];
+    const find = mockSearch(tasks);
+    await request(app).get('/api/tasks').query({ taskTitle: 'V1.2' }).expect(200, tasks);
+    expect(find).toHaveBeenCalledWith({ title: /V1\.2/i });
+  });
+
+  it('combines title and UTC date filters and returns an empty list for no matches', async () => {
+    const find = mockSearch([]);
+    await request(app).get('/api/tasks').query({ taskTitle: 'Review', taskDueDate: '2026-12-31' }).expect(200, []);
+    expect(find).toHaveBeenCalledWith({
+      title: /Review/i,
+      dueDate: { $gte: new Date('2026-12-31'), $lt: new Date('2027-01-01') }
+    });
+  });
+
+  it('rejects an impossible due date before querying tasks', async () => {
+    const find = mockSearch([]);
+    await request(app).get('/api/tasks?taskDueDate=2026-02-30').expect(400);
+    expect(find).not.toHaveBeenCalled();
+  });
+});
