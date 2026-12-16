@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { environment } from '../../../environments/environment';
 import { routes } from '../../app.routes';
@@ -53,5 +53,57 @@ describe('TaskDetailsComponent', () => {
     harness.detectChanges();
     expect(harness.routeNativeElement?.querySelector('[role="alert"]')?.textContent)
       .toContain('Unable to load task details');
+  });
+
+  describe('task deletion', () => {
+    let deleteButton: HTMLButtonElement;
+
+    beforeEach(async () => {
+      await harness.navigateByUrl('/tasks/1000', TaskDetailsComponent);
+      http.expectOne(`${endpoint}/1000`).flush({
+        taskId: 1000, title: 'Design', projectId: 1000, status: 'Pending', priority: 'High'
+      });
+      harness.detectChanges();
+      deleteButton = harness.routeNativeElement!.querySelector<HTMLButtonElement>('button.danger')!;
+    });
+
+    it('confirms deletion, sends DELETE once and returns to the refreshed task list', async () => {
+      const confirm = spyOn(window, 'confirm').and.returnValue(true);
+      const router = TestBed.inject(Router);
+      const navigate = spyOn(router, 'navigate').and.callThrough();
+      deleteButton.click();
+      harness.detectChanges();
+      expect(confirm).toHaveBeenCalledWith('Permanently delete "Design" (Task ID 1000)?');
+      expect(deleteButton.disabled).toBeTrue();
+      deleteButton.click();
+      const request = http.expectOne({ method: 'DELETE', url: `${endpoint}/1000` });
+      request.flush({ message: 'Task deleted successfully' });
+      expect(navigate).toHaveBeenCalledWith(['/tasks']);
+      await navigate.calls.mostRecent().returnValue;
+      expect(router.url).toBe('/tasks');
+      http.expectOne({ method: 'GET', url: endpoint }).flush([]);
+      harness.detectChanges();
+      expect(harness.routeNativeElement?.textContent).toContain('No tasks yet.');
+    });
+
+    it('does not send DELETE when the user cancels', () => {
+      spyOn(window, 'confirm').and.returnValue(false);
+      deleteButton.click();
+      http.expectNone(req => req.method === 'DELETE');
+      expect(TestBed.inject(Router).url).toBe('/tasks/1000');
+    });
+
+    it('shows an error and keeps the task details available when deletion fails', () => {
+      spyOn(window, 'confirm').and.returnValue(true);
+      deleteButton.click();
+      http.expectOne({ method: 'DELETE', url: `${endpoint}/1000` })
+        .flush({}, { status: 500, statusText: 'Server error' });
+      harness.detectChanges();
+      expect(harness.routeNativeElement?.querySelector('[role="alert"]')?.textContent)
+        .toContain('Unable to delete the task');
+      expect(harness.routeNativeElement?.querySelector('h3')?.textContent).toBe('Design');
+      expect(deleteButton.disabled).toBeFalse();
+      expect(TestBed.inject(Router).url).toBe('/tasks/1000');
+    });
   });
 });

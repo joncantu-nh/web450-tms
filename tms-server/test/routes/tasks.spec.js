@@ -183,3 +183,30 @@ describe('GET /api/tasks search', () => {
     expect(find).not.toHaveBeenCalled();
   });
 });
+
+describe('DELETE /api/tasks/:id', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('deletes only the requested task and supports browser preflight', async () => {
+    const remove = jest.spyOn(Task, 'findOneAndDelete').mockResolvedValue({ taskId: 1000 });
+    const preflight = await request(app).options('/api/tasks/1000').expect(204);
+    expect(preflight.headers['access-control-allow-methods']).toBe('GET, PATCH, DELETE, OPTIONS');
+    await request(app).delete('/api/tasks/1000').expect(200, {
+      message: 'Task deleted successfully'
+    });
+    expect(remove).toHaveBeenCalledTimes(1);
+    expect(remove).toHaveBeenCalledWith({ taskId: 1000 });
+  });
+
+  it('rejects an invalid task ID without deleting anything', async () => {
+    const remove = jest.spyOn(Task, 'findOneAndDelete');
+    await request(app).delete('/api/tasks/abc').expect(400);
+    expect(remove).not.toHaveBeenCalled();
+  });
+
+  it('returns 404 if the requested task does not exist', async () => {
+    jest.spyOn(Task, 'findOneAndDelete').mockResolvedValue(null);
+    const response = await request(app).delete('/api/tasks/1001').expect(404);
+    expect(response.body.message).toBe('Task not found');
+  });
+});

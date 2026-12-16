@@ -40,7 +40,7 @@ Swagger UI sends real API requests. Creating, updating, or deleting records affe
 
 ### Implementation status
 
-The OpenAPI specification describes the complete planned TMS API, including endpoints that are still under development. The `x-implementation-status` field identifies whether an operation or use case is `implemented` or `planned`. For example, GET `/api/tasks` lists tasks in ascending task ID order, but its search filters are planned and currently ignored. Planned endpoints may return `404 Not Found` until implemented.
+The OpenAPI specification describes the complete planned TMS API, including endpoints that are still under development. The `x-implementation-status` field identifies whether an operation or use case is `implemented` or `planned`. GET `/api/tasks` lists tasks in ascending task ID order and supports title and due date filters. DELETE `/api/tasks/{id}` permanently removes one task by its numeric task ID or MongoDB ObjectId. A successful deletion returns HTTP `200 OK`.
 
 ### Updating the API documentation and flowchart
 

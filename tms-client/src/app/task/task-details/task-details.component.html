@@ -17,7 +17,17 @@
       <dt>Created</dt><dd>{{ view.task.dateCreated | date:'medium':'UTC' }} UTC</dd>
       <dt>Last updated</dt><dd>{{ view.task.dateModified | date:'medium':'UTC' }} UTC</dd>
     </dl>
-    <p><a class="button" [routerLink]="['/tasks', view.task.taskId, 'edit']">Edit task</a></p>
+    <div class="actions">
+      @if (!deleting) {
+        <a class="button" [routerLink]="['/tasks', view.task.taskId, 'edit']">Edit task</a>
+      }
+      <button type="button" class="danger" [disabled]="deleting" (click)="deleteTask(view.task)">
+        {{ deleting ? 'Deleting…' : 'Delete task' }}
+      </button>
+    </div>
+    @if (deleteError) {
+      <p role="alert">{{ deleteError }}</p>
+    }
   }
 }
 <a class="secondary" routerLink="/tasks">Back to tasks</a>

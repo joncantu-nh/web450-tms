@@ -46,6 +46,8 @@ nav a { min-width: 6.4rem; }
 nav a.active, button, .button { background: var(--ink); color: white; }
 nav a:hover, .secondary:hover { background: #e5ecdf; color: var(--ink); }
 button:not(:disabled):not(.secondary):hover, .button:hover { background: #293625; }
+button.danger { background: #902f25; border-color: #902f25; color: white; }
+button.danger:not(:disabled):not(.secondary):hover { background: #70241d; }
 button:disabled { opacity: .55; cursor: not-allowed; }
 a { color: #375e4b; text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--moss); outline-offset: 3px; }

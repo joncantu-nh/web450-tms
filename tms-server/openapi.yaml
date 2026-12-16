@@ -141,7 +141,7 @@ paths:
       tags: [Tasks]
       operationId: preflightTaskById
       summary: Handle a browser preflight request for a task
-      description: Allows a cross-origin PATCH request for a valid task identifier.
+      description: Allows cross-origin PATCH and DELETE requests for a valid task identifier.
       x-implementation-status: implemented
       parameters:
         - $ref: '#/components/parameters/TaskLookupId'
@@ -152,7 +152,7 @@ paths:
             Access-Control-Allow-Origin:
               schema: { type: string, const: '*' }
             Access-Control-Allow-Methods:
-              schema: { type: string, const: 'GET, PATCH, OPTIONS' }
+              schema: { type: string, const: 'GET, PATCH, DELETE, OPTIONS' }
             Access-Control-Allow-Headers:
               schema: { type: string, example: 'Origin, X-Requested-With, Content-Type, Accept' }
         '400':
@@ -246,7 +246,10 @@ paths:
       tags: [Tasks]
       operationId: deleteTask
       summary: Delete a task
-      x-implementation-status: planned
+      description: Permanently removes one task by its numeric taskId or MongoDB _id. The associated project and ID counters are unchanged.
+      x-implementation-status: implemented
+      parameters:
+        - $ref: '#/components/parameters/TaskLookupId'
       responses:
         '200':
           description: Task deleted

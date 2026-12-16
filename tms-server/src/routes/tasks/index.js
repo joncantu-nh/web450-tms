@@ -66,7 +66,7 @@ router.get('/', (req, res, next) => {
 });
 
 router.options('/:id', (req, res) => {
-  res.set('Access-Control-Allow-Methods', 'GET, PATCH, OPTIONS').sendStatus(204);
+  res.set('Access-Control-Allow-Methods', 'GET, PATCH, DELETE, OPTIONS').sendStatus(204);
 });
 
 router.param('id', (req, res, next, id) => {
@@ -118,6 +118,14 @@ router.patch('/:id', (req, res, next) => {
       }
       throw error;
     }
+  }, next);
+});
+
+router.delete('/:id', (req, res, next) => {
+  return mongo(async () => {
+    const task = await Task.findOneAndDelete(req.taskFilter);
+    if (!task) return next(createError(404, 'Task not found'));
+    res.json({ message: 'Task deleted successfully' });
   }, next);
 });
 
