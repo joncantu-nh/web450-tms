@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "render-deploy": "node scripts/configure-render.js && ng build --configuration=production,render",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
@@ -35,5 +36,9 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.4.2"
+  },
+  "engines": {
+    "node": "20.18.3",
+    "npm": "10.8.2"
   }
 }
